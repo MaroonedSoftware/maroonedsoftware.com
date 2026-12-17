@@ -24,6 +24,12 @@ says; when a project changes what it is, change it here too. The product cards w
 own colours (deadair's carbon and phosphor, rhapsode's indigo), copied from their sites'
 `custom.css`; move them if those move.
 
+**`/marooned/privacy` must never move.** `src/pages/marooned/privacy.md` is Marooned's privacy
+policy, which the Android app's Settings page and its Google Play listing link to. It is a copy of
+`docs/PRIVACY.md` in the Marooned repository, which is private and so cannot be fetched at build
+time: when that file changes, change this one to match. The `.html` in `dist/` is what keeps the
+address free of a trailing-slash redirect, so `trailingSlash: false` stays.
+
 **Navbar anchors are registered.** A bare `id` is invisible to Docusaurus's broken-anchor check, so
 the front page's `Section` registers its `id` with `useBrokenLinks`. A new anchored section goes
 through it.
